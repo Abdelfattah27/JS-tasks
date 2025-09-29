@@ -1,0 +1,44 @@
+/* CSS Variables for Theming */
+:root {
+  --primary-color: #2d3b45;
+  --secondary-color: #ec5252;
+  --accent-color: #1e88e5;
+  --light-color: #f7f9fa;
+  --dark-color: #1c1d1f;
+  --text-color: #2d2f31;
+  --border-color: #d1d7dc;
+  --success-color: #667eea ;
+  --shadow: 0 2px 4px rgba(0, 0, 0, 0.08), 0 4px 12px rgba(0, 0, 0, 0.08);
+  --transition: all 0.3s ease;
+}
+
+/* Reset and Base Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background-color: var(--light-color);
+  color: var(--text-color);
+  line-height: 1.6;
+  transition: var(--transition);
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-family: inherit;
+}

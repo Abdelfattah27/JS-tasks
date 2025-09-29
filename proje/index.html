@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MiniMart</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="header.css">
+    <link rel="stylesheet" href="navigation.css">
+    <link rel="stylesheet" href="productcards.css">
+    <link rel="stylesheet" href="favorites.css">
+    <link rel="stylesheet" href="cart.css">
+
+</head>
+<body>
+<header class="container">
+    <div class="header-content">
+      <!-- Logo -->
+      <div class="logo">
+        <i class="fas fa-shopping-bag"></i>
+        <span>MiniMart</span>
+      </div>
+
+      <!-- Burger Icon  -->
+      <button class="burger" id="burger-btn">
+        <i class="fas fa-bars"></i>
+      </button>
+
+      <!-- Search bar -->
+      <form class="search-bar">
+        <input name="q" type="text" id="search-input" placeholder="ابحث عن منتج...">
+        <button class="search-btn" type="submit">   
+            <i class="fas fa-search"></i>
+        </button>
+      </form>
+
+      <!-- Header Actions -->
+      <div class="header-actions" id="header-actions">
+
+        <div class="header-action" id="favorites-btn">
+          <div >
+            <i class="fas fa-heart"></i>
+            <span class="fav-count">0</span>
+          </div>
+          <span>المفضلة</span>
+        </div>
+
+        <div class="header-action" id="cart-btn">
+          <div >
+            <i class="fas fa-shopping-cart"></i>
+            <span class="cart-count">0</span>
+          </div>
+          <span>عربة التسوق</span>
+        </div>
+
+        <div class="header-action">
+          <i class="fas fa-user"></i>
+          <span>حسابي</span>
+        </div>
+      </div>
+    </div>
+</header>
+
+
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <ul class="nav-list">
+                <li class="nav-item active" data-page="home">الرئيسية</li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Home Page -->
+        <section id="home" class="page active">
+            <h2 class="page-title">منتجاتنا المميزة</h2>
+            
+            <div class="loading" id="products-loading">
+                <div class="spinner"></div>
+            </div>
+            
+            <div class="products-grid" id="products-grid">
+              <!-- <div class="product-card" data-id="1717968">
+                    <img src="https://img-c.udemycdn.com/course/750x422/1717968_a945_4.jpg" alt="AWS Certified Security Specialist" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-title">AWS Certified Security Specialist</h3>
+                        <span class="product-category">python</span>
+                        <div class="product-price">17.99 ج</div>
+                        <div class="product-actions">
+                            <button class="btn btn-primary add-to-cart">
+                                <i class="fas fa-shopping-cart"></i> أضف إلى السلة
+                            </button>
+                            <button class="favorite-btn ">
+                                <i class="fas fa-heart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div> -->
+            </div>
+        </section>
+
+        <!-- Favorites Page -->
+        <section id="favorites" class="page">
+            <h2 class="page-title">قائمة المفضلة</h2>
+            
+            <div class="favorite-items" id="favorite-items">
+            <!--
+                    <div class="favorite-item-details">
+                            <h3 class="favorite-item-title">Learn Python: The Complete Python Programming Course</h3>
+                            <div class="favorite-item-price">16.99 ج</div>
+                            <div class="product-actions">
+                        <button class="btn btn-primary add-to-cart">
+                            <i class="fas fa-shopping-cart"></i> أضف إلى السلة
+                        </button>
+                        <button class="btn btn-secondary remove-favorite">
+                            <i class="fas fa-trash"></i> إزالة
+                        </button>
+                    </div>
+                </div> 
+                    -->
+            </div>
+            
+            <div class="empty-state" id="favorites-empty">
+                <i class="fas fa-heart-broken"></i>
+                <h3>قائمة المفضلة فارغة</h3>
+                <p>لم تقم بإضافة أي منتجات إلى المفضلة بعد.</p>
+            </div>
+        </section>
+
+        <!-- Cart Page -->
+        <section id="cart" class="page">
+            <h2 class="page-title">عربة التسوق</h2>
+            
+            <div class="cart-items" id="cart-items">
+                <!-- Cart items will be loaded here -->
+            </div>
+            
+            <div class="empty-state" id="cart-empty">
+                <i class="fas fa-shopping-cart"></i>
+                <h3>عربة التسوق فارغة</h3>
+                <p>لم تقم بإضافة أي منتجات إلى عربة التسوق بعد.</p>
+            </div>
+            
+            <div class="cart-summary" id="cart-summary">
+                <div class="summary-row">
+                    <span>المجموع الفرعي:</span>
+                    <span id="subtotal">0.00 ج</span>
+                </div>
+                <div class="summary-row">
+                    <span>الضريبة (15%):</span>
+                    <span id="tax">0.00 ج</span>
+                </div>
+                <div class="summary-row summary-total">
+                    <span>المجموع الكلي:</span>
+                    <span id="total">0.00 ج</span>
+                </div>
+                <button class="btn btn-success" id="checkout-btn">إتمام الشراء</button>
+            </div>
+        </section>
+
+        <!-- Checkout Page -->
+        <section id="checkout" class="page">
+            <h2 class="page-title">إتمام الطلب</h2>
+            
+            <div class="checkout-summary">
+                <h3>ملخص الطلب</h3>
+                <div id="checkout-items">
+                    <!-- Checkout items will be loaded here -->
+                </div>
+                <div class="summary-row summary-total">
+                    <span>المجموع الكلي:</span>
+                    <span id="checkout-total">0.00 ج</span>
+                </div>
+            </div>
+            
+            <form class="checkout-form" id="checkout-form">
+                <h3>معلومات الشحن</h3>
+                
+                <div class="form-group">
+                    <label for="name">الاسم الكامل</label>
+                    <input type="text" id="name" class="form-control" required>
+                    <div class="error" id="name-error">الاسم الكامل مطلوب</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">البريد الإلكتروني</label>
+                    <input type="email" id="email" class="form-control" required>
+                    <div class="error" id="email-error">البريد الإلكتروني غير صحيح</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="address">العنوان</label>
+                    <textarea id="address" class="form-control" rows="3" required></textarea>
+                    <div class="error" id="address-error">العنوان مطلوب</div>
+                </div>
+                
+                <button type="submit" class="btn btn-success">تأكيد الطلب</button>
+            </form>
+            
+            <div class="success-message" id="order-success">
+                <i class="fas fa-check-circle"></i>
+                <h3>تم تأكيد طلبك بنجاح!</h3>
+                <p>شكراً لشرائك من MiniMart. سنقوم بشحن طلبك في أقرب وقت ممكن.</p>
+                <button class="btn btn-primary" id="continue-shopping">مواصلة التسوق</button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+    
+            
+            <div class="copyright">
+                <p>جميع الحقوق محفوظة &copy; 2025 MiniMart - عبدالفتاح حمدي</p>
+            </div>
+       
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>

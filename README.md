@@ -87,20 +87,20 @@ This repository contains 6 programming tasks covering various concepts and techn
 
 ## Project Structure
 
-project/
-├── task1/
-│ └── lab1.js
-├── task2/
-│ └── lab2.js
-├── task3/
-│ └── lab3.md
-├── task4/
-│ └── lab4.js
-├── task5/
-│ └── lab5.js
-├── task6/
-│ └── lab6.js
-└── README.md
+    project/
+    ├── task1/
+    │   └── lab1.js
+    ├── task2/
+    │   └── lab2.js
+    ├── task3/
+    │   └── lab3.md
+    ├── task4/
+    │   └── lab4.js
+    ├── task5/
+    │   └── lab5.js
+    ├── task6/
+    │   └── lab6.js
+    └── README.md
 
 
 
